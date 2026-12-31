@@ -290,6 +290,7 @@ pub enum ButtonId {
     DetectJava,
     OpenAsciiBgFolder,
     OpenFolder,
+    CopyScreenshot,
     DeleteSelected,
     ToggleSelected,
     NewGroup,
@@ -615,6 +616,10 @@ impl App {
             app.account_state.select(Some(0));
         }
         app.reload_instances();
+        if let Some((idx, _)) = app.instances.iter().enumerate().filter(|(_, instance)| instance.metadata.last_played.is_some()).max_by_key(|(_, instance)| instance.metadata.last_played) {
+            app.instance_state.select(Some(idx));
+            app.ensure_tile_visible();
+        }
         app.log_buffer.filter.min_level = logs::LogLevel::Info;
         app.spawn_java_discovery();
         app.reload_mods();
@@ -969,6 +974,7 @@ pub(crate) fn footer_hints(nav: Nav) -> &'static [(&'static str, &'static str)] 
             ("o", "hint.sort"),
         ],
         Nav::Mods => &[
+            ("o", "hint.open_folder"),
             ("t", "hint.pane"),
             ("Space", "hint.toggle"),
             ("s", "hint.search"),
@@ -1037,6 +1043,7 @@ pub(crate) fn footer_hints(nav: Nav) -> &'static [(&'static str, &'static str)] 
         ],
         Nav::Screenshots => &[
             ("Enter", "hint.open_folder"),
+            ("c", "hint.copy_image"),
             ("d", "hint.delete"),
             ("\u{2190}/\u{2192}", "hint.prev_next"),
             ("wheel", "hint.scroll"),
@@ -1085,6 +1092,41 @@ mod tests {
     fn buffer_row(terminal: &Terminal<TestBackend>, y: u16, x0: u16, x1: u16) -> String {
         let buf = terminal.backend().buffer();
         (x0..x1).map(|x| buf[(x, y)].symbol()).collect()
+    }
+
+    #[tokio::test]
+    async fn startup_selects_most_recently_played_instance() {
+        let paths = temp_paths();
+        let app = App::new(paths.clone(), reqwest::Client::new()).await.unwrap();
+        let mut played = app.instance_manager
+            .create("Z Last Played", "1.21.1", LoaderType::Vanilla, None)
+            .await.unwrap();
+        app.instance_manager
+            .create("A First", "1.21.1", LoaderType::Vanilla, None)
+            .await.unwrap();
+        played.mark_played().await.unwrap();
+        drop(app);
+
+        let app = App::new(paths.clone(), reqwest::Client::new()).await.unwrap();
+        assert_eq!(app.selected_instance().unwrap().id(), played.id());
+        let _ = std::fs::remove_dir_all(&paths.data_dir);
+    }
+
+    #[tokio::test]
+    async fn mods_and_screenshots_show_folder_and_copy_actions() {
+        let mut app = App::new(temp_paths(), reqwest::Client::new()).await.unwrap();
+        app.instance_manager
+            .create("Demo", "1.21.1", LoaderType::Vanilla, None)
+            .await.unwrap();
+        app.reload_instances();
+        let mut terminal = Terminal::new(TestBackend::new(180, 40)).unwrap();
+        app.nav = Nav::Mods;
+        terminal.draw(|frame| app.render(frame)).unwrap();
+        assert!(app.hitboxes.iter().any(|hit| matches!(hit.action, HitAction::Button(ButtonId::OpenFolder))));
+        app.nav = Nav::Screenshots;
+        terminal.draw(|frame| app.render(frame)).unwrap();
+        assert!(app.hitboxes.iter().any(|hit| matches!(hit.action, HitAction::Button(ButtonId::CopyScreenshot))));
+        let _ = std::fs::remove_dir_all(&app.paths.data_dir);
     }
 
     #[tokio::test]

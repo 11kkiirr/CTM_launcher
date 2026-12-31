@@ -123,6 +123,7 @@ fn en(key: &str) -> std::borrow::Cow<'static, str> {
         "btn.import_mrpack" => "Import .mrpack",
         "btn.install" => "Install",
         "btn.open_folder" => "Open Folder",
+        "btn.copy_image" => "Copy Image",
         "btn.change_version" => "Change Version",
         "btn.reinstall" => "Reinstall",
         "btn.clear" => "Clear",
@@ -265,6 +266,7 @@ fn en(key: &str) -> std::borrow::Cow<'static, str> {
         "hint.skin" => "skin",
         "hint.remove" => "remove",
         "hint.open_folder" => "open folder",
+        "hint.copy_image" => "copy image",
         "hint.store" => "store",
         "hint.prev" => "prev",
         "hint.next" => "next",
@@ -588,7 +590,7 @@ fn en(key: &str) -> std::borrow::Cow<'static, str> {
 
 fn uk(key: &str) -> Option<&'static str> {
     Some(match key {
-        // Навігація
+        // Navigation
         "nav.instances" => "Збірки",
         "nav.browse" => "Огляд",
         "nav.mods" => "Моди",
@@ -605,7 +607,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "nav.worlds" => "Світи",
         "nav.screenshots" => "Скріншоти",
 
-        // Кнопки
+        // Buttons
         "btn.launch" => "Запуск",
         "btn.new" => "+ Новий",
         "btn.edit" => "Редаг.",
@@ -633,6 +635,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "btn.import_mrpack" => "Імпорт .mrpack",
         "btn.install" => "Встановити",
         "btn.open_folder" => "Відкрити теку",
+        "btn.copy_image" => "Копіювати зображення",
         "btn.change_version" => "Змінити версію",
         "btn.reinstall" => "Перевстановити",
         "btn.clear" => "Очистити",
@@ -646,7 +649,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "btn.create" => "Створити",
         "btn.scan_import" => "Сканувати й імпорт.",
 
-        // Налаштування
+        // Settings
         "settings.title" => "Налаштування лаунчера",
         "settings.java_path" => "Шлях до Java",
         "settings.min_ram" => "Мін. ОЗУ за замовч.",
@@ -674,13 +677,13 @@ fn uk(key: &str) -> Option<&'static str> {
         "common.yes" => "так",
         "common.no" => "ні",
 
-        // Якір ASCII
+        // ASCII anchor
         "anchor.top_left" => "Ліворуч згори",
         "anchor.top_right" => "Праворуч згори",
         "anchor.bottom_left" => "Ліворуч знизу",
         "anchor.bottom_right" => "Праворуч знизу",
 
-        // Налаштування збірки
+        // Instance settings
         "instance_settings.title" => "Налаштування збірки",
         "instance_settings.min_ram" => "Мін. ОЗУ (МБ)",
         "instance_settings.max_ram" => "Макс. ОЗУ (МБ)",
@@ -696,7 +699,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "instance_settings.section.display" => "Екран",
         "instance_settings.section.args" => "Аргументи",
 
-        // Збірки
+        // Instances
         "builds.title" => "Збірки",
         "builds.ungrouped" => "Без групи",
         "builds.ready" => "Готово до гри",
@@ -704,7 +707,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "builds.linked_pack" => "{} (пов'язано)",
         "builds.new_default" => "Нова збірка",
 
-        // Порожні стани
+        // Empty states
         "empty.no_build" => "Збірку не вибрано",
         "empty.no_build_line" => "Виберіть збірку на сторінці «Збірки» або створіть нову.",
         "empty.press_n_create" => "Натисніть 'n', щоб створити нову збірку.",
@@ -735,7 +738,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "empty.no_matches" => "Без збігів.",
         "empty.no_installed_mods" => "Немає встановлених модів для перевірки",
 
-        // Підказки футера
+        // Footer hints
         "hint.launch" => "запуск",
         "hint.new" => "новий",
         "hint.edit" => "редаг.",
@@ -778,12 +781,13 @@ fn uk(key: &str) -> Option<&'static str> {
         "hint.skin" => "скін",
         "hint.remove" => "прибрати",
         "hint.open_folder" => "відкр. теку",
+        "hint.copy_image" => "копіювати",
         "hint.store" => "сховище",
         "hint.prev" => "назад",
         "hint.next" => "далі",
         "hint.prev_next" => "назад/далі",
 
-        // Діалоги
+        // Dialogs
         "dialog.enter_confirm" => "Enter підтвердити · Esc скасувати",
         "dialog.form_keys" =>
             "Tab/↑↓ поле · ←→ зміна · Space перемикання · Enter зберегти · Esc скасувати",
@@ -847,7 +851,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "dialog.select_import" => "Виберіть збірку для імпорту",
         "dialog.all" => "Усі",
 
-        // Тости / статус
+        // Toasts / status
         "toast.ready" => "Готово",
         "toast.no_instance" => "Збірку не вибрано",
         "toast.select_group" => "Спершу виберіть секцію групи",
@@ -919,7 +923,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "toast.mrpack_path_required" => "Вкажіть шлях до файлу .mrpack",
         "toast.instance_path_required" => "Вкажіть шлях до теки збірки",
 
-        // Інфо / шапка
+        // Info / header
         "info.build_info" => "Інфо про збірку",
         "info.version" => "Версія",
         "info.loader" => "Лоадер",
@@ -929,7 +933,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "info.no_account" => "без акаунта",
         "info.no_build" => "без збірки",
 
-        // Майстер
+        // Wizard
         "wizard.new_build" => "Нова збірка",
         "wizard.clean" => "Чиста збірка",
         "wizard.import_mrpack" => "Імпорт .mrpack",
@@ -959,7 +963,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "wizard.continue" => " далі",
         "wizard.back" => " назад",
 
-        // Логи
+        // Logs
         "logs.console" => "Консоль",
         "logs.paused" => "Пауза",
         "logs.running" => "Працює",
@@ -994,7 +998,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "browse.client_opt" => "Клієнт (опційно)",
         "browse.server_opt" => "Сервер (опційно)",
 
-        // Акаунти
+        // Accounts
         "accounts.title" => "Акаунти",
         "accounts.type" => "Тип   ",
         "accounts.token" => "    Токен  ",
@@ -1006,7 +1010,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "accounts.expired" => "прострочений (оновиться при запуску)",
         "accounts.na" => "н/д",
 
-        // Списки
+        // Lists
         "mods.installed" => "Встановлені моди",
         "mods.col_on" => "  Увімк",
         "mods.col_name" => "  Назва",
@@ -1019,7 +1023,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "packs.filter" => " Фільтр  ",
         "packs.no_instance" => "без збірки",
 
-        // Версії
+        // Versions
         "versions.title" => "Встановлена версія",
         "versions.minecraft" => "Minecraft",
         "versions.modloader" => "Лоадер модів",
@@ -1030,7 +1034,7 @@ fn uk(key: &str) -> Option<&'static str> {
 
         "worlds.unknown" => "невідомо",
 
-        // Огляд
+        // Browse
         "browse.search_placeholder" => "введіть запит для пошуку в Modrinth...",
         "browse.description" => "Опис",
         "browse.scroll_hint" => "   j/k прокрутка · v версії",
@@ -1089,7 +1093,7 @@ fn uk(key: &str) -> Option<&'static str> {
         "browse.required" => "обов'язковий",
         "browse.optional" => "необов'язковий",
 
-        // Загальне
+        // Common
         "common.latest" => "остання",
         "common.search" => "Пошук",
         "common.by" => "  від {}",
@@ -1105,7 +1109,7 @@ fn uk(key: &str) -> Option<&'static str> {
 
 fn ru(key: &str) -> Option<&'static str> {
     Some(match key {
-        // Навигация
+        // Navigation
         "nav.instances" => "Сборки",
         "nav.browse" => "Обзор",
         "nav.mods" => "Моды",
@@ -1122,7 +1126,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "nav.worlds" => "Миры",
         "nav.screenshots" => "Скриншоты",
 
-        // Кнопки
+        // Buttons
         "btn.launch" => "Запуск",
         "btn.new" => "+ Новый",
         "btn.edit" => "Правка",
@@ -1150,6 +1154,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "btn.import_mrpack" => "Импорт .mrpack",
         "btn.install" => "Установить",
         "btn.open_folder" => "Открыть папку",
+        "btn.copy_image" => "Копировать изображение",
         "btn.change_version" => "Сменить версию",
         "btn.reinstall" => "Переустановить",
         "btn.clear" => "Очистить",
@@ -1163,7 +1168,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "btn.create" => "Создать",
         "btn.scan_import" => "Сканировать и имп.",
 
-        // Настройки
+        // Settings
         "settings.title" => "Настройки лаунчера",
         "settings.java_path" => "Путь к Java",
         "settings.min_ram" => "Мин. ОЗУ по умолч.",
@@ -1191,13 +1196,13 @@ fn ru(key: &str) -> Option<&'static str> {
         "common.yes" => "да",
         "common.no" => "нет",
 
-        // Якорь ASCII
+        // ASCII anchor
         "anchor.top_left" => "Слева сверху",
         "anchor.top_right" => "Справа сверху",
         "anchor.bottom_left" => "Слева снизу",
         "anchor.bottom_right" => "Справа снизу",
 
-        // Настройки сборки
+        // Instance settings
         "instance_settings.title" => "Настройки сборки",
         "instance_settings.min_ram" => "Мин. ОЗУ (МБ)",
         "instance_settings.max_ram" => "Макс. ОЗУ (МБ)",
@@ -1213,7 +1218,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "instance_settings.section.display" => "Экран",
         "instance_settings.section.args" => "Аргументы",
 
-        // Сборки
+        // Instances
         "builds.title" => "Сборки",
         "builds.ungrouped" => "Без группы",
         "builds.ready" => "Готово к игре",
@@ -1221,7 +1226,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "builds.linked_pack" => "{} (связано)",
         "builds.new_default" => "Новая сборка",
 
-        // Пустые состояния
+        // Empty states
         "empty.no_build" => "Сборка не выбрана",
         "empty.no_build_line" => "Выберите сборку на странице «Сборки» или создайте новую.",
         "empty.press_n_create" => "Нажмите 'n', чтобы создать новую сборку.",
@@ -1252,7 +1257,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "empty.no_matches" => "Совпадений нет.",
         "empty.no_installed_mods" => "Нет установленных модов для проверки",
 
-        // Подсказки футера
+        // Footer hints
         "hint.launch" => "запуск",
         "hint.new" => "новый",
         "hint.edit" => "правка",
@@ -1295,12 +1300,13 @@ fn ru(key: &str) -> Option<&'static str> {
         "hint.skin" => "скин",
         "hint.remove" => "убрать",
         "hint.open_folder" => "откр. папку",
+        "hint.copy_image" => "копировать",
         "hint.store" => "хранилище",
         "hint.prev" => "назад",
         "hint.next" => "далее",
         "hint.prev_next" => "назад/далее",
 
-        // Диалоги
+        // Dialogs
         "dialog.enter_confirm" => "Enter подтвердить · Esc отмена",
         "dialog.form_keys" =>
             "Tab/↑↓ поле · ←→ изменение · Space переключение · Enter сохранить · Esc отмена",
@@ -1364,7 +1370,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "dialog.select_import" => "Выберите сборку для импорта",
         "dialog.all" => "Все",
 
-        // Тосты / статус
+        // Toasts / status
         "toast.ready" => "Готово",
         "toast.no_instance" => "Сборка не выбрана",
         "toast.select_group" => "Сначала выберите секцию группы",
@@ -1436,7 +1442,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "toast.mrpack_path_required" => "Укажите путь к файлу .mrpack",
         "toast.instance_path_required" => "Укажите путь к папке сборки",
 
-        // Инфо / шапка
+        // Info / header
         "info.build_info" => "Инфо о сборке",
         "info.version" => "Версия",
         "info.loader" => "Лоадер",
@@ -1446,7 +1452,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "info.no_account" => "без аккаунта",
         "info.no_build" => "без сборки",
 
-        // Мастер
+        // Wizard
         "wizard.new_build" => "Новая сборка",
         "wizard.clean" => "Чистая сборка",
         "wizard.import_mrpack" => "Импорт .mrpack",
@@ -1476,7 +1482,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "wizard.continue" => " далее",
         "wizard.back" => " назад",
 
-        // Логи
+        // Logs
         "logs.console" => "Консоль",
         "logs.paused" => "Пауза",
         "logs.running" => "Работает",
@@ -1511,7 +1517,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "browse.client_opt" => "Клиент (опционально)",
         "browse.server_opt" => "Сервер (опционально)",
 
-        // Аккаунты
+        // Accounts
         "accounts.title" => "Аккаунты",
         "accounts.type" => "Тип   ",
         "accounts.token" => "    Токен  ",
@@ -1523,7 +1529,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "accounts.expired" => "истёк (обновится при запуске)",
         "accounts.na" => "н/д",
 
-        // Списки
+        // Lists
         "mods.installed" => "Установленные моды",
         "mods.col_on" => "  Вкл",
         "mods.col_name" => "  Название",
@@ -1536,7 +1542,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "packs.filter" => " Фильтр  ",
         "packs.no_instance" => "без сборки",
 
-        // Версии
+        // Versions
         "versions.title" => "Установленная версия",
         "versions.minecraft" => "Minecraft",
         "versions.modloader" => "Загрузчик модов",
@@ -1547,7 +1553,7 @@ fn ru(key: &str) -> Option<&'static str> {
 
         "worlds.unknown" => "неизвестно",
 
-        // Обзор
+        // Browse
         "browse.search_placeholder" => "введите запрос для поиска в Modrinth...",
         "browse.description" => "Описание",
         "browse.scroll_hint" => "   j/k прокрутка · v версии",
@@ -1606,7 +1612,7 @@ fn ru(key: &str) -> Option<&'static str> {
         "browse.required" => "обязательный",
         "browse.optional" => "необязательный",
 
-        // Общее
+        // Common
         "common.latest" => "последняя",
         "common.search" => "Поиск",
         "common.by" => "  от {}",

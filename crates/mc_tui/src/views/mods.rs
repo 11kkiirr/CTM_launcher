@@ -98,7 +98,9 @@ impl App {
         let delete = self.tr("btn.delete");
         let browse = self.tr("btn.browse");
         let updates = self.tr("btn.updates");
-        let buttons: [(&str, &str, ButtonId); 4] = [
+        let open = self.tr("btn.open_folder");
+        let buttons: [(&str, &str, ButtonId); 5] = [
+            (open, "o", ButtonId::OpenFolder),
             (toggle, "Space", ButtonId::ToggleMod),
             (delete, "d", ButtonId::DeleteMod),
             (browse, "s", ButtonId::BrowseMods),
@@ -351,6 +353,7 @@ impl App {
                 self.open_nav(crate::app::Nav::Browse);
             }
             KeyCode::Char('u') => self.check_mod_updates(),
+            KeyCode::Char('o') => self.open_current_folder(),
             KeyCode::Char('r') => self.reload_mods(),
             _ => {}
         }

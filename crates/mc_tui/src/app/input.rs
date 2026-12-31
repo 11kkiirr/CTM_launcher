@@ -618,6 +618,7 @@ impl App {
             ButtonId::DetectJava => self.spawn_java_discovery(),
             ButtonId::OpenAsciiBgFolder => self.open_ascii_bg_folder(),
             ButtonId::OpenFolder => self.open_current_folder(),
+            ButtonId::CopyScreenshot => self.copy_selected_screenshot(),
             ButtonId::DeleteSelected => self.confirm_delete_selected(),
             ButtonId::ToggleSelected => self.toggle_selected_entry(),
             ButtonId::NewGroup => self.open_new_group_form(),

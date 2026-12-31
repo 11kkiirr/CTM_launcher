@@ -734,6 +734,7 @@ pub(crate) fn launch_selected(&mut self) {
     let paths = self.paths.clone();
     let tx = self.engine_tx.clone();
     let progress = self.progress_callback();
+    let manager = self.instance_manager.clone();
     let presence_instance = instance.name().to_string();
     let presence_state = mc_core::presence::instance_state(&instance.metadata);
     self.progress = Some((None, format!("Preparing {}", instance.name())));
@@ -799,6 +800,11 @@ pub(crate) fn launch_selected(&mut self) {
 
         match result {
             Ok((plan, version_id, handle, logs)) => {
+                if let Some(mut current) = manager.list().unwrap_or_default().into_iter().find(|item| item.id() == instance.id()) {
+                    if let Err(err) = current.mark_played().await {
+                        let _ = tx.send(EngineEvent::Error(format!("Could not save last played time: {err}")));
+                    }
+                }
                 let _ = tx.send(EngineEvent::Started {
                     command: plan.display(),
                     version: version_id,
@@ -1063,6 +1069,19 @@ pub(crate) fn reload_worlds(&self) {
     tokio::spawn(async move {
         let items = Self::scan_world_names(&dir).await;
         let _ = tx.send(EngineEvent::Worlds(items));
+    });
+}
+
+pub(crate) fn copy_selected_screenshot(&self) {
+    let Some(name) = self.screenshots_state.selected().and_then(|idx| self.screenshots.get(idx)) else { return };
+    let Some(instance) = self.selected_instance() else { return };
+    let path = instance.game_dir().join("screenshots").join(name);
+    let tx = self.engine_tx.clone();
+    let success = self.tr("toast.copied").to_string();
+    let failure = self.tr("toast.copy_failed").to_string();
+    tokio::task::spawn_blocking(move || {
+        let copied = copy_image_to_clipboard(&path);
+        let _ = tx.send(if copied { EngineEvent::Toast(success) } else { EngineEvent::Error(failure) });
     });
 }
 
@@ -2792,13 +2811,34 @@ pub(crate) fn spawn_java_discovery(&self) {
 }
 
 /// Launch the platform file manager for `dir`.
-fn open_dir_in_fm(dir: &std::path::Path) {
+async fn open_dir_in_fm(dir: &std::path::Path) -> std::io::Result<()> {
     #[cfg(target_os = "linux")]
-    let _ = tokio::process::Command::new("xdg-open").arg(dir).spawn();
+    {
+        match tokio::process::Command::new("dolphin")
+            .arg(dir)
+            .stdin(std::process::Stdio::null())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+        {
+            Ok(_) => return Ok(()),
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+            Err(err) => return Err(err),
+        }
+    }
+    #[cfg(target_os = "linux")]
+    let program = "xdg-open";
     #[cfg(target_os = "macos")]
-    let _ = tokio::process::Command::new("open").arg(dir).spawn();
+    let program = "open";
     #[cfg(target_os = "windows")]
-    let _ = tokio::process::Command::new("explorer").arg(dir).spawn();
+    let program = "explorer";
+    let status = tokio::process::Command::new(program)
+        .arg(dir)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status().await?;
+    if status.success() { Ok(()) } else { Err(std::io::Error::other("file manager could not be opened")) }
 }
 
 /// Open the folder backing the current view in the system file manager.
@@ -2822,9 +2862,8 @@ pub(crate) fn open_current_folder(&self) {
     };
     let tx = self.engine_tx.clone();
     tokio::spawn(async move {
-        let _ = tokio::fs::create_dir_all(&dir).await;
-        Self::open_dir_in_fm(&dir);
-        let _ = tx.send(EngineEvent::Toast(format!("Opened {}", dir.display())));
+        let result = async { tokio::fs::create_dir_all(&dir).await?; Self::open_dir_in_fm(&dir).await }.await;
+        let _ = tx.send(match result { Ok(()) => EngineEvent::Toast(format!("Opened {}", dir.display())), Err(err) => EngineEvent::Error(format!("Could not open folder: {err}")) });
     });
 }
 
@@ -2843,10 +2882,8 @@ pub(crate) fn open_ascii_bg_folder(&self) {
             );
             let _ = tokio::fs::write(&file, sample).await;
         }
-        Self::open_dir_in_fm(&dir);
-        let _ = tx.send(EngineEvent::Toast(format!(
-            "Opened {}", dir.display()
-        )));
+        let result = Self::open_dir_in_fm(&dir).await;
+        let _ = tx.send(match result { Ok(()) => EngineEvent::Toast(format!("Opened {}", dir.display())), Err(err) => EngineEvent::Error(format!("Could not open folder: {err}")) });
     });
 }
 
@@ -3157,6 +3194,25 @@ pub(crate) fn import_external_by_name(&mut self, name: &str) {
     });
 }
 
+}
+
+fn copy_image_to_clipboard(path: &std::path::Path) -> bool {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+    let Ok(image) = image::open(path) else { return false };
+    let mut data = std::io::Cursor::new(Vec::new());
+    if image.write_to(&mut data, image::ImageFormat::Png).is_err() { return false; }
+    let candidates: [(&str, &[&str]); 2] = [
+        ("wl-copy", &["--type", "image/png"]),
+        ("xclip", &["-selection", "clipboard", "-t", "image/png", "-in"]),
+    ];
+    for (program, args) in candidates {
+        let Ok(mut child) = Command::new(program).args(args).stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::null()).spawn() else { continue };
+        let written = child.stdin.take().is_some_and(|mut input| input.write_all(data.get_ref()).is_ok());
+        if !written { let _ = child.kill(); }
+        if child.wait().is_ok_and(|status| written && status.success()) { return true; }
+    }
+    false
 }
 
 fn clipboard_copy(text: &str) -> bool {

@@ -28,6 +28,7 @@ impl App {
 
         let open = self.tr("btn.open_folder");
         let delete = self.tr("btn.delete");
+        let copy = self.tr("btn.copy_image");
         buttons_row(
             self,
             frame,
@@ -36,6 +37,7 @@ impl App {
             area.x + area.width,
             &[
                 (open, "Enter", ButtonId::OpenFolder),
+                (copy, "c", ButtonId::CopyScreenshot),
                 (delete, "d", ButtonId::DeleteSelected),
             ],
         );
@@ -218,6 +220,7 @@ impl App {
         match key.code {
             KeyCode::Enter | KeyCode::Char('o') => self.open_current_folder(),
             KeyCode::Char('d') => self.confirm_delete_selected(),
+            KeyCode::Char('c') => self.copy_selected_screenshot(),
             KeyCode::Down | KeyCode::Char('j') => {
                 crate::views::move_sel(&mut self.screenshots_state, len, cols as i32);
             }
