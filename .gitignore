@@ -25,3 +25,8 @@ Thumbs.db
 # Launcher runtime data, in case it is ever pointed at the repo
 /instances/
 /.minecraft/
+
+# Local UI audit reports and evidence
+/docs/UI_REVIEW_2026-10-25.md
+/docs/UI_REVIEW_SHORT_2026-10-25.md
+/docs/ui-review-2026-10-25/
